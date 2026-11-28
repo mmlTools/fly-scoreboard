@@ -70,32 +70,32 @@ QWidget *widget_create_support_card(QWidget *parent)
 	return supportCard;
 }
 
-QWidget *widget_create_discord_card(QWidget *parent)
+QWidget *widget_create_youtube_card(QWidget *parent)
 {
-	auto *discordCard = new QFrame(parent);
-	discordCard->setObjectName(QStringLiteral("discordCard"));
-	discordCard->setFrameShape(QFrame::NoFrame);
-	discordCard->setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Fixed);
-	discordCard->setMinimumHeight(104);
+	auto *youtubeCard = new QFrame(parent);
+	youtubeCard->setObjectName(QStringLiteral("youtubeCard"));
+	youtubeCard->setFrameShape(QFrame::NoFrame);
+	youtubeCard->setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Fixed);
+	youtubeCard->setMinimumHeight(104);
 
-	auto *lay = new QHBoxLayout(discordCard);
+	auto *lay = new QHBoxLayout(youtubeCard);
 	lay->setContentsMargins(12, 10, 12, 10);
 	lay->setSpacing(10);
 
-	auto *icon = new QLabel(discordCard);
-	icon->setPixmap(fly_icon(FlyIcon::Chat, icon).pixmap(30, 30));
+	auto *icon = new QLabel(youtubeCard);
+	icon->setPixmap(fly_icon(FlyIcon::Play, icon).pixmap(30, 30));
 	icon->setStyleSheet(QStringLiteral("font-size:30px;"));
 
-	auto *text = new QLabel(discordCard);
+	auto *text = new QLabel(youtubeCard);
 	text->setTextFormat(Qt::RichText);
 	text->setWordWrap(true);
-	text->setText(fly_i18n("Information.DiscordMessage"));
+	text->setText(fly_i18n("Information.YouTubeMessage"));
 
-	auto *btn = new QPushButton(fly_i18n("Information.DiscordButton"), discordCard);
+	auto *btn = new QPushButton(fly_i18n("Information.YouTubeButton"), youtubeCard);
 	btn->setCursor(Qt::PointingHandCursor);
 	btn->setMinimumHeight(28);
 	btn->setStyleSheet("QPushButton { "
-			   "  background: #5865F2; "
+			   "  background: #FF0033; "
 			   "  color: #FFFFFF; "
 			   "  border: none; "
 			   "  border-radius: 6px; "
@@ -103,33 +103,35 @@ QWidget *widget_create_discord_card(QWidget *parent)
 			   "  font-weight: 600; "
 			   "}"
 			   "QPushButton:hover { "
-			   "  background: #4752C4; "
+			   "  background: #D9002B; "
 			   "}"
 			   "QPushButton:pressed { "
-			   "  background: #3C45A5; "
+			   "  background: #B30024; "
 			   "}");
 
-	QObject::connect(btn, &QPushButton::clicked, discordCard,
-			 [] { QDesktopServices::openUrl(QUrl(QStringLiteral("https://discord.gg/2yD6B2PTuQ"))); });
+	QObject::connect(btn, &QPushButton::clicked, youtubeCard, [] {
+		QDesktopServices::openUrl(
+			QUrl(QStringLiteral("https://www.youtube.com/@mmltechYT?sub_confirmation=1")));
+	});
 
 	lay->addWidget(icon, 0, Qt::AlignVCenter);
 	lay->addWidget(text, 1);
 	lay->addWidget(btn, 0, Qt::AlignVCenter);
 
-	discordCard->setStyleSheet("#discordCard {"
+	youtubeCard->setStyleSheet("#youtubeCard {"
 				   "  background: qlineargradient(x1:0, y1:0, x2:1, y2:0, "
-				   "    stop:0 #23272A, "
-				   "    stop:0.40 #3035A5, "
-				   "    stop:1 #5865F2);"
-				   "  border: 1px solid rgba(88, 101, 242, 0.85);"
+				   "    stop:0 #282828, "
+				   "    stop:0.45 #8C0000, "
+				   "    stop:1 #FF0033);"
+				   "  border: 1px solid rgba(255, 0, 51, 0.85);"
 				   "  border-radius: 10px; "
 				   "  padding: 6px; "
 				   "}"
-				   "#discordCard QLabel { "
-				   "  color: #E3E6FF; "
+				   "#youtubeCard QLabel { "
+				   "  color: #FFE3E8; "
 				   "}");
 
-	return discordCard;
+	return youtubeCard;
 }
 
 QWidget *create_widget_carousel(QWidget *parent)
@@ -144,7 +146,7 @@ QWidget *create_widget_carousel(QWidget *parent)
 	auto *stack = new QStackedWidget(wrapper);
 	stack->setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Fixed);
 
-	stack->addWidget(widget_create_discord_card(stack));
+	stack->addWidget(widget_create_youtube_card(stack));
 	stack->addWidget(widget_create_support_card(stack));
 
 	root->addWidget(stack);

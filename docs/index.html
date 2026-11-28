@@ -1,121 +1,154 @@
 <!doctype html>
 <html lang="en">
-
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Fly Scoreboard • Documentation</title>
-  <meta name="description" content="OBS Studio scoreboard plugin documentation" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Fly Scoreboard Docs: OBS Scoreboard Plugin Setup, Templates and Live Data</title>
+  <meta name="description" content="Official Fly Scoreboard documentation for OBS Studio: install, setup, scores, timers, templating, external live data, event logs and the AI prompt.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://fly-score.streamwid.com/">
+  <meta name="theme-color" content="#fbf9f5">
+  <meta name="color-scheme" content="light">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="StreamWID">
+  <meta property="og:title" content="Fly Scoreboard Docs: OBS Scoreboard Plugin Setup, Templates and Live Data">
+  <meta property="og:description" content="Official Fly Scoreboard documentation for OBS Studio: install, setup, scores, timers, templating, external live data, event logs and the AI prompt.">
+  <meta property="og:url" content="https://fly-score.streamwid.com/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@mmltechYT">
+  <link rel="icon" href="assets/streamwid/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/streamwid/streamwid-mark.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/site.css" />
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8021810602774098"
-    crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/streamwid/streamwid-docs.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8021810602774098" crossorigin="anonymous"></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-K6K54M4MV6"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-      dataLayer.push(arguments);
-    }
+    function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-
     gtag('config', 'G-K6K54M4MV6');
   </script>
 </head>
+<body class="sw-docs" data-plugin="fly-scoreboard" data-sw-toc="shared" data-sw-no-ads="ai-prompt">
+  <a class="skip-link" href="#docContent">Skip to content</a>
 
-<body>
-  <a class="skip-link" href="#content">Skip to content</a>
-
-  <div class="layout">
-    <aside class="sidebar" id="sidebar" aria-label="Sidebar navigation">
-      <div class="brand">
-        <a class="brand__title" href="index.html">Fly Scoreboard</a>
-        <div class="brand__tag">OBS Studio scoreboard plugin documentation</div>
-
-        <button class="sidebar-toggle" id="sidebarToggle" type="button" aria-label="Toggle navigation"
-          aria-expanded="false">
-          <span aria-hidden="true">☰</span>
-        </button>
-      </div>
-
-      <div class="sidebar-search">
-        <label class="sr-only" for="navSearch">Search documentation navigation</label>
-        <input id="navSearch" class="sidebar-search__input" type="search" placeholder="Search docs…"
-          autocomplete="off" />
-      </div>
-
-      <nav class="nav" aria-label="Documentation">
-        <a class="nav__link" href="#overview" data-nav="overview">Overview</a>
-        <div class="nav__section">Getting Started</div>
-        <a class="nav__link" href="#download-install" data-nav="download-install">Download &amp; Install</a>
-        <a class="nav__link" href="#setup" data-nav="setup">Setup</a>
-        <a class="nav__link" href="#video-tutorials" data-nav="video-tutorials">Video Tutorials</a>
-        <div class="nav__section">Using Fly Scoreboard</div>
-        <a class="nav__link" href="#usage" data-nav="usage">How to Use</a>
-        <a class="nav__link" href="#add-scores" data-nav="add-scores">Add New Scores</a>
-        <a class="nav__link" href="#add-timers" data-nav="add-timers">Add New Timers</a>
-        <div class="nav__section">Template Development</div>
-        <a class="nav__link" href="#developer-reference" data-nav="developer-reference">Tags &amp; Developer Reference</a>
-        <a class="nav__link" href="#templating" data-nav="templating">Templating System</a>
-        <a class="nav__link" href="#live-data" data-nav="live-data">External Live Data</a>
-        <a class="nav__link" href="#event-logging" data-nav="event-logging">Event Logs &amp; Timestamps</a>
-        <a class="nav__link" href="#ai-prompt" data-nav="ai-prompt">AI Prompt</a>
+  <header class="sw-topbar">
+    <div class="sw-topbar__bar">
+      <button class="sw-menu-btn" id="sidebarToggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">☰</button>
+      <a class="sw-brand" href="https://streamwid.com/" aria-label="StreamWID home"><img src="assets/streamwid/streamwid-mark.png" alt="" width="32" height="32"><span>Streamwid <b>Labs</b></span></a>
+      <span class="sw-crumb" aria-hidden="true">/</span>
+      <a class="sw-product" href="#overview"><span class="sw-product__icon" style="background:#dff1be" aria-hidden="true">⚑</span>Fly Scoreboard <small>Docs</small></a>
+      <nav class="sw-topnav" aria-label="StreamWID">
+        <a href="https://streamwid.com/browse">Resource Library</a>
+        <details class="sw-switcher">
+          <summary>Plugins</summary>
+          <div class="sw-switcher__menu">
+            <a href="https://vinciflow.streamwid.com/"><span style="--tone:#e7e6ff">✦</span><strong>VinciFlow</strong><small>Lower thirds and broadcast graphics, driven from an OBS dock, hotkeys or WebSocket.</small></a>
+            <a href="https://fly-score.streamwid.com/" aria-current="page"><span style="--tone:#dff1be">⚑</span><strong>Fly Scoreboard</strong><small>Sports and esports scoreboards with teams, timers, hotkeys and HTML templates.</small></a>
+            <a href="https://live-weather.streamwid.com/"><span style="--tone:#ffe0d2">☁</span><strong>Live Weather</strong><small>Keyless, themeable weather overlays controlled from a native OBS dock.</small></a>
+          </div>
+        </details>
+        <a href="https://streamwid.com/sponsor">Become a sponsor</a>
       </nav>
+      <a class="sw-btn sw-btn--primary" href="https://streamwid.com/fly-scoreboard-sports-esports-scoreboard-plugin-for-obs" target="_blank" rel="noopener">Download <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
 
-      <div class="sidebar-footer">
-        <div class="sidebar-footer__section">
-          <div class="sidebar-footer__title">Community</div>
-          <ul class="sidebar-links">
-            <li><a href="https://discord.gg/2yD6B2PTuQ" target="_blank" rel="noopener">Discord</a></li>
-            <li><a href="https://mastodon.social/@streamrsc" target="_blank" rel="me noopener">Mastodon</a></li>
-            <li><a href="https://x.com/mmltechYT" target="_blank" rel="noopener">X</a></li>
-          </ul>
+  <div class="sw-layout">
+    <aside class="sw-sidebar" id="sidebar" aria-label="Documentation navigation">
+      <div class="sw-card">
+        <div class="sw-search">
+          <label class="sr-only" for="navSearch">Search documentation</label>
+          <input id="navSearch" type="search" placeholder="Search Fly Scoreboard docs" autocomplete="off">
         </div>
-        <div class="sidebar-footer__section">
-          <div class="sidebar-footer__title">Support</div>
-          <ul class="sidebar-links">
-            <li><a href="https://ko-fi.com/mmltech" target="_blank" rel="noopener">Ko-fi</a></li>
-          </ul>
-        </div>
-        <div class="sidebar-footer__meta">
-          <span class="muted">Made for StreamRSC ecosystem</span>
-        </div>
+        <nav class="nav" aria-label="Documentation pages">
+          <a class="nav__link" href="#overview" data-nav="overview">Overview</a>
+          <div class="nav__section">Getting Started</div>
+          <a class="nav__link" href="#download-install" data-nav="download-install">Download &amp; Install</a>
+          <a class="nav__link" href="#setup" data-nav="setup">Setup</a>
+          <a class="nav__link" href="#video-tutorials" data-nav="video-tutorials">Video Tutorials</a>
+          <div class="nav__section">Using Fly Scoreboard</div>
+          <a class="nav__link" href="#usage" data-nav="usage">How to Use</a>
+          <a class="nav__link" href="#add-scores" data-nav="add-scores">Add New Scores</a>
+          <a class="nav__link" href="#add-timers" data-nav="add-timers">Add New Timers</a>
+          <div class="nav__section">Template Development</div>
+          <a class="nav__link" href="#developer-reference" data-nav="developer-reference">Tags &amp; Developer Reference</a>
+          <a class="nav__link" href="#templating" data-nav="templating">Templating System</a>
+          <a class="nav__link" href="#live-data" data-nav="live-data">External Live Data</a>
+          <a class="nav__link" href="#event-logging" data-nav="event-logging">Event Logs &amp; Timestamps</a>
+          <a class="nav__link" href="#ai-prompt" data-nav="ai-prompt">AI Prompt</a>
+        </nav>
+      </div>
+      <div class="sw-eco">
+        <p>StreamWID ecosystem</p>
+          <a href="https://vinciflow.streamwid.com/">VinciFlow docs <span aria-hidden="true">↗</span></a>
+          <a href="https://live-weather.streamwid.com/">Live Weather docs <span aria-hidden="true">↗</span></a>
+        <a href="https://streamwid.com/browse">Resource Library <span aria-hidden="true">↗</span></a>
       </div>
     </aside>
+    <div class="sw-backdrop" id="sidebarBackdrop" hidden></div>
 
-    <main class="content" id="content" tabindex="-1">
-      <header class="content-header">
-        <div>
-          <div class="content-header__title" data-page-title>Loading…</div>
-          <div class="muted" data-page-subtitle></div>
+    <main class="sw-main" id="content">
+      <section class="sw-hero" aria-labelledby="pageTitle">
+        <p class="sw-hero__eyebrow">Fly Scoreboard documentation</p>
+        <h1 id="pageTitle" data-page-title>Loading…</h1>
+        <p data-page-subtitle></p>
+        <div class="pillRow pill-row" id="docPills" aria-label="Page topics"></div>
+      </section>
+
+      <article id="docContent" class="doc sw-doc" aria-live="polite"></article>
+
+      <aside class="sw-ad sw-ad--bottom" data-sw-ad="bottom" aria-label="Advertisement"></aside>
+
+      <section class="sw-more" aria-labelledby="moreTitle">
+        <h2 id="moreTitle">More from StreamWID</h2>
+        <div class="sw-more__grid">
+          <a href="https://vinciflow.streamwid.com/" style="--tone:#e7e6ff"><span aria-hidden="true">✦</span><strong>VinciFlow</strong><small>Lower thirds and broadcast graphics, driven from an OBS dock, hotkeys or WebSocket.</small></a>
+          <a href="https://live-weather.streamwid.com/" style="--tone:#ffe0d2"><span aria-hidden="true">☁</span><strong>Live Weather</strong><small>Keyless, themeable weather overlays controlled from a native OBS dock.</small></a>
+          <a href="https://streamwid.com/browse" style="--tone:#fff4ba"><span aria-hidden="true">↗</span><strong>Resource Library</strong><small>Free overlays, widgets and OBS plugins for your next stream.</small></a>
         </div>
-        <div class="content-header__actions">
-          <a class="btn btn--ghost" href="#ai-prompt">AI Prompt</a>
-          <a class="btn btn--primary" href="https://streamrsc.com/fly-scoreboard" target="_blank"
-            rel="noopener">Download</a>
+      </section>
+
+      <footer class="sw-footer">
+        <div class="sw-footer__top">
+          <div>
+            <a class="sw-brand" href="https://streamwid.com/"><img src="assets/streamwid/streamwid-mark.png" alt="" width="32" height="32"><span>Streamwid <b>Labs</b></span></a>
+            <p>Fly Scoreboard is part of the StreamWID ecosystem of free tools for streamers and creators.</p>
+          </div>
+          <nav class="sw-social" aria-label="Follow StreamWID">
+            <a href="https://www.youtube.com/@mmltechYT" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z"/></svg>YouTube</a>
+            <a href="https://x.com/mmltechYT" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.2 2.3h3.4l-7.4 8.4 8.7 11.5h-6.8l-5.3-7-6.1 7H1.3l7.9-9L.9 2.3h7l4.8 6.4 5.5-6.4Zm-1.2 17.9h1.9L7.1 4.2H5.1l11.9 16Z"/></svg>X</a>
+            <a href="https://www.paypal.com/donate/?hosted_button_id=ZKTLLYY9ADWYQ" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.1 21.4H3.5a.6.6 0 0 1-.6-.7L5.6 3.3c.1-.5.5-.8 1-.8h6.6c3.4 0 5.6 1.8 5 5.2-.7 4.2-3.5 6-7.4 6H8.7l-1 6.9a.9.9 0 0 1-.6.8Zm13.4-12.6c-.8 4.5-3.9 6.6-8.1 6.6h-1.2l-.9 5.7a.7.7 0 0 1-.7.6H7.2l.2-1.4h1.5l1-6.5h2.4c4.4 0 7.6-2 8.4-6.8l.1-.6c.3.6.4 1.6-.3 2.4Z"/></svg>Donate</a>
+          </nav>
         </div>
-      </header>
-
-      <div class="pillRow" id="docPills" aria-label="Topic tags"></div>
-
-      <article id="docContent" class="doc" aria-live="polite"></article>
-
-      <footer class="footer">
-        <div class="footer__inner">
-          <div class="footer__left">
-            <span class="muted">© 2026 • Fly Scoreboard documentation</span>
-          </div>
-          <div class="footer__right">
-            <a href="https://streamrsc.com" target="_blank" rel="noopener">streamrsc.com</a>
-          </div>
+        <div class="sw-footer__links">
+          <a href="https://streamwid.com/fly-scoreboard-sports-esports-scoreboard-plugin-for-obs" target="_blank" rel="noopener">Fly Scoreboard on StreamWID</a>
+          <a href="https://github.com/mmltools/fly-scoreboard" target="_blank" rel="noopener">Source code</a>
+          <a href="https://streamwid.com/contact" target="_blank" rel="noopener">Support</a>
+          <a href="https://streamwid.com/privacy-policy" target="_blank" rel="noopener">Privacy</a>
+          <span>© 2026 Streamwid Labs</span>
         </div>
       </footer>
     </main>
+
+    <aside class="sw-toc" aria-label="On this page">
+      <div class="sw-card">
+        <div class="sw-toc__title">On this page</div>
+        <nav id="pageToc"></nav>
+      </div>
+      <aside class="sw-ad sw-ad--side" data-sw-ad="side" aria-label="Advertisement"></aside>
+      <div class="sw-support">
+        <strong>Enjoying Fly Scoreboard?</strong>
+        <p>It is free and open source. A donation helps fund fixes, new features and hosting.</p>
+        <a class="sw-btn sw-btn--lime" href="https://www.paypal.com/donate/?hosted_button_id=ZKTLLYY9ADWYQ" target="_blank" rel="noopener">Donate with PayPal</a>
+      </div>
+    </aside>
   </div>
 
   <script src="assets/js/app.js" defer></script>
+  <script src="assets/streamwid/streamwid-docs.js" defer></script>
 </body>
-
 </html>

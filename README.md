@@ -224,7 +224,7 @@ Commands are JSON messages. Examples:
 
 The plugin broadcasts updated state after accepted changes.
 
-See the hosted [Tags & Developer Reference](https://fly-score.streamrsc.com/#developer-reference), [External Live Data](https://fly-score.streamrsc.com/#live-data), and [Event Logging](https://fly-score.streamrsc.com/#event-logging) guides for the full theme and integration workflow.
+See the hosted [Tags & Developer Reference](https://fly-score.streamwid.com/#developer-reference), [External Live Data](https://fly-score.streamwid.com/#live-data), and [Event Logging](https://fly-score.streamwid.com/#event-logging) guides for the full theme and integration workflow.
 
 ## Localization
 
@@ -366,8 +366,11 @@ Tags do not compile the plugin. Branch pushes and pull requests run formatting/t
 ## Support
 
 - Issues: https://github.com/mmlTools/fly-scoreboard/issues
-- Documentation: https://mmlTools.github.io/fly-scoreboard/
-- PayPal: https://www.paypal.com/donate/?hosted_button_id=ZKTLLYY9ADWYQ
+- Documentation: https://fly-score.streamwid.com/
+- Product page: https://streamwid.com/fly-scoreboard-sports-esports-scoreboard-plugin-for-obs
+- YouTube: https://www.youtube.com/@mmltechYT
+- X: https://x.com/mmltechYT
+- Donate with PayPal: https://www.paypal.com/donate/?hosted_button_id=ZKTLLYY9ADWYQ
 
 ## License
 
